@@ -6237,6 +6237,7 @@
       "src/data/vesselViews.js",
       "src/data/vesselViews.json",
       "src/layers/aurora/rendering.js",
+      "src/layers/aurora/magneticLocalTime.js",
       "src/layers/aurora/source.js",
       "src/layers/aurora/index.js"
     ],
@@ -7169,6 +7170,7 @@
       "src/ui/vueRuntime.js",
       "src/worldFocus.js",
       "src/layers/aurora/rendering.js",
+      "src/layers/aurora/magneticLocalTime.js",
       "src/layers/aurora/index.js"
     ],
     "external": [
