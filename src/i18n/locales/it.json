@@ -4884,5 +4884,10 @@
   "⚠️ Not installed": "⚠️ Non installata",
   "⚠️ Not renting": "⚠️ Noleggio non attivo",
   "⚠️ Not returning": "⚠️ Restituzione non attiva",
-  "🚲 {bikes} avail · {docks} docks · {capacity} cap": "🚲 {bikes} disp · {docks} stalli · {capacity} tot"
+  "🚲 {bikes} avail · {docks} docks · {capacity} cap": "🚲 {bikes} disp · {docks} stalli · {capacity} tot",
+  "NOAA SWPC solar wind": "Vento solare NOAA SWPC",
+  "extrapolated": "estrapolato",
+  "Solar wind feed unavailable": "Flusso del vento solare non disponibile",
+  "Field lines not re-traced · previous lines kept": "Linee di campo non ritracciate · linee precedenti mantenute",
+  "Magnetosphere": "Magnetosfera"
 }
