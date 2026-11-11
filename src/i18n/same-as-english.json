@@ -1446,6 +1446,7 @@
     "{layers} +{count}"
   ],
   "sv": [
+    "Land",
     "STATION",
     "NAV",
     "GEO",
