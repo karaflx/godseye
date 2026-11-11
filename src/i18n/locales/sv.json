@@ -4775,5 +4775,10 @@
   "⚠️ Not installed": "⚠️ Inte installerad",
   "⚠️ Not renting": "⚠️ Ingen uthyrning",
   "⚠️ Not returning": "⚠️ Ingen återlämning",
-  "🚲 {bikes} avail · {docks} docks · {capacity} cap": "🚲 {bikes} lediga · {docks} platser · {capacity} kap."
+  "🚲 {bikes} avail · {docks} docks · {capacity} cap": "🚲 {bikes} lediga · {docks} platser · {capacity} kap.",
+  "NOAA SWPC solar wind": "Solvind från NOAA SWPC",
+  "extrapolated": "extrapolerad",
+  "Solar wind feed unavailable": "Solvindsdata är inte tillgängliga",
+  "Field lines not re-traced · previous lines kept": "Fältlinjerna har inte räknats om · tidigare linjer behålls",
+  "Magnetosphere": "Magnetosfär"
 }
