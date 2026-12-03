@@ -702,7 +702,10 @@ test("one provider's request budget is its own line, not the card status", async
 test('the retry timer asks again only providers whose cooldown has ended', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout', 'Date'], now: 1_000_000 });
   const budget = (ms) =>
-    Object.assign(new Error('budget'), { retryAt: Date.now() + ms });
+    Object.assign(new Error('budget'), {
+      code: 'rate_limited',
+      retryAt: Date.now() + ms,
+    });
   const { layer, calls } = cardHarness(
     { soon: budget(1_000), later: budget(60_000) },
     {
@@ -1325,14 +1328,12 @@ test('an age-out that changes a station changes the records revision', async (t)
   assert.equal(after.count, before.count);
   assert.equal(after.lastUpdate, before.lastUpdate);
   assert.notEqual(after.recordsRevision, before.recordsRevision);
-  assert.match(
-    layer.getContextSummary({ population: layer.getContextPopulation() })
-      .items[0].lead,
-    /9$/,
+  // PM2.5 is now 6.5 hours old: the station is not rated on NO2 alone.
+  assert.deepEqual(
+    layer.getContextSummary({ population: layer.getContextPopulation() }).items,
+    [],
   );
-  // PM2.5 is now 6.5 hours old: NO2 alone (20 µg/m³, 10 ppb: 9) sets the
-  // index.
-  assert.equal(row.lead, '9');
+  assert.equal(row.lead, '—');
   assert.match(row.title, /Not used: PM2\.5 \(too old\)/);
   layer.disable();
 });
