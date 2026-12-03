@@ -434,6 +434,12 @@ export function installEntityContext({
           current.title !== current.key
             ? current.title
             : null;
+        // The chip and the person's echo keep the shown name; the model also
+        // gets the data name its tools know.
+        const dataName =
+          current.dataName && current.dataName !== title
+            ? current.dataName
+            : null;
         const coordinates = {
           lat: Number(current.lat.toFixed(digits)),
           lon: Number(current.lon.toFixed(digits)),
@@ -446,9 +452,11 @@ export function installEntityContext({
                 cellSizeDegrees: OBSCURED_CELL_DEG,
               },
             }
-          : publicEventTitle
-            ? { ...coordinates, name: publicEventTitle }
-            : coordinates;
+          : {
+              ...coordinates,
+              ...(publicEventTitle && { name: publicEventTitle }),
+              ...(dataName && { dataName }),
+            };
       },
     });
   }
