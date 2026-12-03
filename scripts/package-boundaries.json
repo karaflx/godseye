@@ -6241,7 +6241,22 @@
       "src/voice/voiceCost.js",
       "src/voice/voiceMiniPreview.js",
       "src/weatherEffectsMath.js",
-      "src/worldFocus.js"
+      "src/worldFocus.js",
+      "src/data/unavailableRetry.js",
+      "src/sources/retryAfter.js",
+      "src/sources/proxyRows.js",
+      "src/sources/httpUrl.js",
+      "src/data/fnv1a.js",
+      "src/data/satelliteViews.js",
+      "src/data/satelliteDotArt.js",
+      "src/data/satelliteViews.json",
+      "src/layers/satellites/viewSprites.js",
+      "src/data/vesselViews.js",
+      "src/data/vesselViews.json",
+      "src/layers/aurora/rendering.js",
+      "src/layers/aurora/magneticLocalTime.js",
+      "src/layers/aurora/source.js",
+      "src/layers/aurora/index.js"
     ],
     "external": [
       "hls.js",
@@ -7174,7 +7189,10 @@
       "src/ui/stores/windInspection.js",
       "src/ui/unitLabels.js",
       "src/ui/vueRuntime.js",
-      "src/worldFocus.js"
+      "src/worldFocus.js",
+      "src/layers/aurora/rendering.js",
+      "src/layers/aurora/magneticLocalTime.js",
+      "src/layers/aurora/index.js"
     ],
     "external": [
       "hls.js",
