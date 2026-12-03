@@ -224,6 +224,7 @@
       "src/ui/cockpitPresentation.js",
       "src/ui/cockpitRollingValue.js",
       "src/ui/contextEvents.js",
+      "src/ui/contextListReveal.js",
       "src/ui/contextLists.js",
       "src/ui/contextRadius.js",
       "src/ui/contextSearch.js",
