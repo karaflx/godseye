@@ -1561,6 +1561,8 @@ export const useEntityCardStore = defineStore('gev-entity-card', () => {
   ) {
     const previous = card.value;
     if (!read(identity)) return false;
+    // A cue left for an earlier card does not play on this one.
+    cuePlayed = controlsCue.value;
     openedWhileOff = layerOff(identity.layerId);
     dismissedKey = null;
     generation.value++;
@@ -1862,6 +1864,8 @@ export const useEntityCardStore = defineStore('gev-entity-card', () => {
     fromPin.value = false;
     if (card.value) shell.value?.letGo?.(card.value);
     following.value = null;
+    // A closed card plays no cue left for it.
+    cuePlayed = controlsCue.value;
     asked = null;
     clearInterval(timer);
     timer = null;
@@ -1903,6 +1907,20 @@ export const useEntityCardStore = defineStore('gev-entity-card', () => {
   function toggleFollow() {
     if (isFollowing()) shell.value?.unfollow?.(card.value);
     else follow();
+  }
+  /**
+   * Bumped to cue the card's controls: a click on the tracked box over the
+   * map asks for them. The card scrolls them into view and highlights them
+   * once; a card that mounts after the cue (Context was closed) plays it then.
+   */
+  const controlsCue = ref(0);
+  let cuePlayed = 0;
+  const cueControls = () => controlsCue.value++;
+  /** Whether a cue is still to play; taking it marks it played. */
+  function takeControlsCue() {
+    if (cuePlayed === controlsCue.value) return false;
+    cuePlayed = controlsCue.value;
+    return true;
   }
   const ask = (title) =>
     currentActionCard() &&
@@ -1972,6 +1990,9 @@ export const useEntityCardStore = defineStore('gev-entity-card', () => {
     coverRadiusRing,
     follow,
     toggleFollow,
+    controlsCue,
+    cueControls,
+    takeControlsCue,
     ask,
     readBrief,
     readWeather,
